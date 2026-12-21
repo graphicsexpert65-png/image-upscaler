@@ -7,6 +7,8 @@ import { AboutCreatorPage } from './components/AboutCreatorPage';
 import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import './index.css';
 
+document.getElementById('seo-prerender')?.remove();
+
 const seoPaths = ['/ai-image-upscaler', '/enlarge-image-2x', '/enlarge-image-4x', '/photo-resolution-enhancer'];
 const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
 
