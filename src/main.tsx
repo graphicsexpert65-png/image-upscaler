@@ -12,6 +12,15 @@ document.getElementById('seo-prerender')?.remove();
 const seoPaths = ['/ai-image-upscaler', '/enlarge-image-2x', '/enlarge-image-4x', '/photo-resolution-enhancer'];
 const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
 
+function RemoveSeoFallback() {
+  useEffect(() => {
+    // Keep the static HTML fallback for crawlers and no-JavaScript visitors,
+    // then remove it after React mounts to avoid showing duplicate page content.
+    document.getElementById('seo-prerender')?.remove();
+  }, []);
+  return null;
+}
+
 function HomeCanonical() {
   useEffect(() => {
     const canonicalUrl = 'https://image-upscaler-74z.pages.dev/';
@@ -28,7 +37,8 @@ function HomeCanonical() {
 
 createRoot(document.getElementById('root')!).render(
   <>
-    {currentPath === '/' && <HomeCanonical />}
+    <RemoveSeoFallback />
+    {currentPath === '/' && <HomeCanonical />
     {currentPath === '/privacy-policy' ? <PrivacyPolicyPage /> : currentPath === '/about-graphics-expert' ? <AboutCreatorPage /> : seoPaths.includes(currentPath) ? <SeoLandingPage /> : <App />}
     <Analytics />
   </>
