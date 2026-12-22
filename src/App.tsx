@@ -146,8 +146,8 @@ export default function App() {
               AI IMAGE UPSCALER
             </span>
             <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.045em] leading-[1.08] text-slate-950">
-              Sharper images.<br />
-              <span className="bg-gradient-to-r from-blue-950 via-blue-800 to-indigo-600 bg-clip-text text-transparent">Bigger possibilities.</span>
+              Free AI Image Upscaler Online<br />
+              <span className="bg-gradient-to-r from-blue-950 via-blue-800 to-indigo-600 bg-clip-text text-transparent">Enlarge Photos 2×, 4× & 8×</span>
             </h1>
             <p className="mt-5 max-w-2xl mx-auto text-sm sm:text-base leading-7 text-slate-600">
               Turn low-resolution photos into high-resolution images with AI. Choose 2×, 4× or 8× enlargement — right in your browser.
