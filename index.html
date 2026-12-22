@@ -125,6 +125,36 @@
       .seo-prerender ul,.seo-prerender ol{padding-left:24px}
       .seo-prerender a{color:#1d4ed8;text-decoration:underline}
     </style>
+      <script>
+      // Set route-specific metadata before Google and other crawlers read the page.
+      (function () {
+        var base = 'https://image-upscaler-74z.pages.dev';
+        var path = window.location.pathname.replace(/\\/+$/, '') || '/';
+        var pages = {
+          '/': ['Image Upscaler Online – Free AI Photo Upscaler 2x, 4x & 8x', 'Upscale images online free with Real-ESRGAN AI. Enlarge photos 2x, 4x or 8x in your browser. Private processing for JPG, PNG, WebP and BMP.'],
+          '/ai-image-upscaler': ['AI Image Upscaler Online Free | Real-ESRGAN', 'Use a free AI image upscaler online to enlarge photos and graphics by 2x, 4x or 8x. Learn how browser-based Real-ESRGAN image enhancement works.'],
+          '/enlarge-image-2x': ['Enlarge Image 2x Online Free | Double Image Size', 'Double an image’s width and height with a free online 2x image enlarger. Enhance photos in your browser and download the larger result.'],
+          '/enlarge-image-4x': ['Enlarge Image 4x Online Free | AI Photo Upscaler', 'Enlarge an image four times in width and height with a free online 4x AI image upscaler. Process photos in your browser.'],
+          '/photo-resolution-enhancer': ['Photo Resolution Enhancer Online | Improve Image Size', 'Improve the size and appearance of low-resolution photos with an online AI photo resolution enhancer. Choose 2x, 4x or 8x.'],
+          '/about-graphics-expert': ['About Graphics Expert | Creator of the Free AI Image Upscaler', 'Meet Graphics Expert, a graphic designer who created this free browser-based AI image upscaler for designers, photographers and creators.'],
+          '/privacy-policy': ['Privacy Policy | Image Upscaler by Graphics Expert', 'Read the Image Upscaler privacy policy, including browser-based image processing, analytics, advertising cookies and your privacy choices.']
+        };
+        var data = pages[path] || pages['/'];
+        var canonical = base + (path === '/' ? '/' : path + '/');
+        document.title = data[0];
+        var setMeta = function (selector, attr, value) {
+          var node = document.querySelector(selector);
+          if (node) node.setAttribute(attr, value);
+        };
+        setMeta('meta[name="description"]', 'content', data[1]);
+        setMeta('link[rel="canonical"]', 'href', canonical);
+        setMeta('meta[property="og:url"]', 'content', canonical);
+        setMeta('meta[property="og:title"]', 'content', data[0]);
+        setMeta('meta[property="og:description"]', 'content', data[1]);
+        setMeta('meta[name="twitter:title"]', 'content', data[0]);
+        setMeta('meta[name="twitter:description"]', 'content', data[1]);
+      })();
+    </script>
   </head>
   <body>
     <main id="seo-prerender" class="seo-prerender">
