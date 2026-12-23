@@ -71,6 +71,7 @@ export function SEOContent() {
                 <li><a className="font-semibold text-blue-900 underline underline-offset-4" href="/enlarge-image-2x/">How to enlarge an image 2x</a></li>
                 <li><a className="font-semibold text-blue-900 underline underline-offset-4" href="/enlarge-image-4x/">How to enlarge an image 4x</a></li>
                 <li><a className="font-semibold text-blue-900 underline underline-offset-4" href="/photo-resolution-enhancer/">Photo resolution enhancer guide</a></li>
+                <li><a className="font-semibold text-blue-900 underline underline-offset-4" href="/upscale-image-for-print/">How to upscale images for printing</a></li>
               </ul>
             </nav>         </div>
 
