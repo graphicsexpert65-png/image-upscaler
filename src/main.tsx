@@ -7,7 +7,7 @@ import { AboutCreatorPage } from './components/AboutCreatorPage';
 import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import './index.css';
 
-const seoPaths = ['/ai-image-upscaler', '/enlarge-image-2x', '/enlarge-image-4x', '/photo-resolution-enhancer'];
+const seoPaths = ['/ai-image-upscaler', '/enlarge-image-2x', '/enlarge-image-4x', '/photo-resolution-enhancer', '/upscale-image-for-print'];
 const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
 
 function RemoveSeoFallback() {
