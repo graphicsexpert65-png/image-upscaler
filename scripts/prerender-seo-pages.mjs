@@ -105,6 +105,26 @@ const pages = [
       ['Does the website use advertising cookies?', 'Advertising partners may use cookies or similar technologies as described in this policy.']
     ]
   }
+  {
+    path: '/upscale-image-for-print/',
+    title: 'Upscale Images for Print | Prepare Photos for Printing',
+    description: 'Learn how to enlarge images for printing, choose suitable pixel dimensions and understand print resolution before sending photos to a printer.',
+    heading: 'How to Upscale Images for Printing',
+    intro: 'Prepare a larger image for a printed project by checking its pixel dimensions, intended print size and image quality. AI upscaling can help when your source file is small, but the final result should always be reviewed before printing.',
+    sections: [
+      ['Start with the intended print size', 'Decide how large the image will appear on paper before enlarging it. A photo for a small print needs fewer pixels than artwork intended for a large poster. Ask your print provider for its preferred file dimensions and resolution.'],
+      ['Understand pixels and print resolution', 'Pixel dimensions describe the actual width and height of a digital image. Print resolution, often expressed as pixels per inch (PPI), describes how densely those pixels are placed on paper. A larger pixel count can support a larger print, but PPI alone does not create missing image detail.'],
+      ['Choose an appropriate AI enlargement level', 'Use 2x for a modest increase and 4x when you need substantially more pixels. 8x creates very large files and can require more memory and processing time. Start with the lowest level that meets the print provider’s requirements.'],
+      ['Review the file before sending it to print', 'Inspect faces, text, edges, gradients and fine details at full size. Keep the original image, avoid repeated upscaling, and export in the format requested by your print provider. AI enhancement cannot guarantee recovery of details absent from the original.']
+    ],
+    faqs: [
+      ['What resolution do I need for printing?', 'The required pixel dimensions depend on the physical print size and viewing distance. Ask your print provider for its recommended dimensions and resolution for the specific job.'],
+      ['Does 300 PPI always mean a high-quality print?', 'No. PPI describes pixel density at the chosen print size. The source image still needs enough real detail and a suitable pixel count.'],
+      ['Can AI upscaling make a small image print-ready?', 'It can create a larger file and may improve perceived detail, but results vary. Always review a proof or test print before producing a large batch.'],
+      ['Should I use 2x, 4x or 8x?', 'Choose the smallest enlargement that reaches the required pixel dimensions. Larger scales use more device memory and do not guarantee better detail.']
+    ]
+  },
+
 ];
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
