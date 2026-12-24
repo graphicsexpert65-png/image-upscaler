@@ -104,7 +104,7 @@ const pages = [
       ['Are uploaded images stored?', 'The selected image is not sent to or stored on our server for the upscaling process.'],
       ['Does the website use advertising cookies?', 'Advertising partners may use cookies or similar technologies as described in this policy.']
     ]
-  }
+  },
   {
     path: '/upscale-image-for-print/',
     title: 'Upscale Images for Print | Prepare Photos for Printing',
