@@ -4,9 +4,8 @@
  */
 
 import React, { useRef, useState } from 'react';
-import { UploadCloud, Image as ImageIcon, Sparkles } from 'lucide-react';
-import { generateSampleImages, SampleImage } from '../lib/sampleImages';
-import { loadImageInfoFromDataUrl, loadImageInfoFromFile } from '../lib/imageUtils';
+import { UploadCloud } from 'lucide-react';
+import { loadImageInfoFromFile } from '../lib/imageUtils';
 import { ImageInfo } from '../types';
 
 interface ImageUploaderProps {
@@ -21,7 +20,6 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
   isProcessing,
 }) => {
   const [isDragging, setIsDragging] = useState(false);
-  const [samples] = useState<SampleImage[]>(() => generateSampleImages());
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = async (file: File) => {
@@ -56,21 +54,6 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
     if (e.target.files && e.target.files.length > 0) {
       handleFile(e.target.files[0]);
       e.target.value = '';
-    }
-  };
-
-  const handleSelectSample = async (sample: SampleImage) => {
-    if (isProcessing) return;
-    try {
-      const info = await loadImageInfoFromDataUrl(
-        sample.dataUrl,
-        `${sample.id}.png`,
-        Math.round((sample.dataUrl.length * 3) / 4),
-        'image/png'
-      );
-      onImageSelected(info);
-    } catch (err: any) {
-      onError(err?.message || 'Failed to load sample image.');
     }
   };
 
@@ -119,41 +102,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
         </div>
       </div>
 
-      {/* Quick Test Samples */}
-      <div className="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
-        <div className="flex items-center gap-2 text-xs text-zinc-400 mb-3">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span className="font-medium text-zinc-300">Or test instantly with a sample:</span>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          {samples.map((sample) => (
-            <button
-              key={sample.id}
-              type="button"
-              disabled={isProcessing}
-              onClick={() => handleSelectSample(sample)}
-              className="flex items-center gap-3 p-2.5 rounded-lg border border-zinc-800 bg-zinc-900/80 hover:bg-zinc-850 hover:border-zinc-700 text-left transition-all group disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <div className="w-12 h-12 rounded border border-zinc-700 overflow-hidden bg-checkerboard shrink-0">
-                <img
-                  src={sample.dataUrl}
-                  alt={sample.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs font-medium text-zinc-200 truncate group-hover:text-sky-400 transition-colors">
-                  {sample.title}
-                </p>
-                <p className="text-[11px] text-zinc-400 truncate">
-                  {sample.width}×{sample.height} · {sample.category}
-                </p>
-              </div>
-            </button>
-          ))}
-        </div>
-      </div>
     </div>
   );
 };
